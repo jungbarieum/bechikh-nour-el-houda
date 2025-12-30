@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>bechik nour el hoda</title>
+
+<style>
+body{
+  margin:0;
+  font-family:"Poppins",sans-serif;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  min-height:100vh;
+  background:url('face.jpg') no-repeat center center fixed;
+  background-size:cover;
+  overflow:hidden;
+  color:#fff;
+}
+
+/* شاشة التحميل بخلفية صورة */
+#loader{
+  position:fixed;
+  inset:0;
+  background: url('back.jpg') no-repeat center center;
+  background-size:cover;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+  z-index:9999;
+  transition:opacity .5s ease, visibility .5s ease;
+}
+#loader.hide{
+  opacity:0;
+  visibility:hidden;
+}
+
+/* شريط التحميل */
+.loader-bar{
+  width:300px;
+  height:12px;
+  border-radius:6px;
+  overflow:hidden;
+  position:relative;
+  border:2px solid #fff;
+  box-shadow: 0 0 10px #fff, 0 0 20px #fff;
+  margin-top:10px;
+}
+
+.loader-fill{
+  position:absolute;
+  left:0;
+  top:0;
+  height:100%;
+  width:0%;
+  background: linear-gradient(90deg, #ff69b4, #ff85c1);
+  border-radius:6px;
+  transition:width 0.05s linear;
+  box-shadow: 0 0 10px #ff69b4, 0 0 20px #ff85c1, 0 0 30px #ff69b4;
+}
+
+.loader-text{
+  color:#fff;
+  font-weight:bold;
+  text-shadow: 0 0 5px #fff, 0 0 10px #fff;
+  margin-bottom:5px;
+  font-size:16px;
+}
+
+/* ====== الكرت ====== */
+.card{
+  background:linear-gradient(145deg, rgba(171, 71, 239, 0.42),#11001c);
+  width:280px;
+  padding:25px;
+  border-radius:18px;
+  text-align:center;
+  box-shadow:0 20px 40px rgba(0,0,0,.6);
+  transform-style:preserve-3d;
+  transition:transform .1s linear;
+  position:relative;
+  overflow:hidden;
+
+  opacity:0;
+  transform:translateY(40px) scale(.95);
+  animation:cardIn 1.5s ease forwards;
+  animation-delay:.5s;
+}
+
+/* حركة ظهور الكرت */
+@keyframes cardIn{
+  to{
+    opacity:1;
+    transform:translateY(0) scale(1);
+  }
+}
+
+/* توهج المرآة */
+.card::before{
+  content:"";
+  position:absolute;
+  top:-50%; left:-50%;
+  width:200%; height:200%;
+  background: linear-gradient(120deg,
+    rgba(255,255,255,0.3),
+    rgba(255,255,255,0),
+    rgba(255,255,255,0.3));
+  transform:rotate(45deg);
+  animation: glow 3s linear infinite;
+  pointer-events:none;
+}
+
+@keyframes glow{
+  0%{transform:translate(-100%,-100%) rotate(45deg);}
+  100%{transform:translate(100%,100%) rotate(45deg);}
+}
+
+.avatar{
+  width:80px;
+  height:80px;
+  border-radius:50%;
+  object-fit:cover;
+  border:3px solid #8a00e6;
+  box-shadow:0 0 15px #8a00e6;
+  position:relative;
+  z-index:1;
+
+  opacity:0;
+  transform:translateY(-20px);
+  animation:fadeInUp 0.6s forwards;
+  animation-delay:1.8s;
+}
+
+h1{
+  margin:12px 0 5px;
+  font-size:20px;
+  z-index:1;
+
+  opacity:0;
+  transform:translateY(-20px);
+  animation:fadeInUp 0.6s forwards;
+  animation-delay:2s;
+}
+
+p{
+  font-size:12px;
+  opacity:.8;
+  margin-bottom:15px;
+  z-index:1;
+
+  opacity:0;
+  transform:translateY(-20px);
+  animation:fadeInUp 0.6s forwards;
+  animation-delay:2.2s;
+}
+
+.links a{
+  display:block;
+  margin:8px 0;
+  padding:10px;
+  border-radius:12px;
+  text-decoration:none;
+  color:#fff;
+  background:rgba(255,255,255,.15);
+  transition:.25s;
+  z-index:1;
+
+  opacity:0;
+  transform:translateY(20px);
+  animation:fadeInUp 0.6s forwards;
+}
+
+.links a:hover{
+  background:#8a00e6;
+  box-shadow:0 0 15px #8a00e6;
+  transform:scale(1.05);
+}
+
+.copyright{
+  font-size:10px;
+  opacity:.6;
+  margin-top:12px;
+  z-index:1;
+
+  opacity:0;
+  transform:translateY(20px);
+  animation:fadeInUp 0.6s forwards;
+  animation-delay:3.2s;
+}
+
+@keyframes fadeInUp{
+  to{
+    opacity:1;
+    transform:translateY(0);
+  }
+}
+
+@media(max-width:400px){
+  .card{width:240px;padding:18px;}
+}
+</style>
+</head>
+<body>
+
+<!-- شاشة التحميل -->
+<div id="loader">
+  <div class="loader-text">جاري التحميل</div>
+  <div class="loader-bar">
+    <div class="loader-fill"></div>
+  </div>
+</div>
+
+<!-- الكرت -->
+<div class="card" id="card">
+  <img src="cutie.jpeg" class="avatar">
+  <h1>BECHIKH NOUR EL HODA</h1>
+  <p>About Me</p>
+
+  <div class="links">
+    <a href="https://www.instagram.com/bechikh_houda_?igsh=eTJraTE3YnExcWpz" target="_blank" style="animation-delay:2.4s;">Instagram</a>
+    <a href="https://www.facebook.com/share/1Dmx8oeTMM/?mibextid=wwXIfr" target="_blank" style="animation-delay:2.6s;">Facebook</a>
+    <a href="https://www.tiktok.com/@houda.bechikh?_r=1&_t=ZS-92fAzp6rCLq" target="_blank" style="animation-delay:2.8s;">TikTok</a>
+    <a href="https://youtube.com/@bechikhhouda3786?si=i9XnaNabqacPEi7o" target="_blank" style="animation-delay:3s;">YouTube</a>
+    <a href="mailto:houdabechikh060@gmail.com" style="animation-delay:3.2s;">Email</a>
+  </div>
+
+  <div class="copyright">★ she is an art ★</div>
+</div>
+
+<script>
+const card = document.getElementById("card");
+const loader = document.getElementById("loader");
+const fill = document.querySelector(".loader-fill");
+let x=0,y=0,tx=0,ty=0;
+
+window.addEventListener("load",()=>{
+  let progress = 0;
+  const duration = 3000;
+  const interval = 10;
+  const step = interval/duration*100;
+
+  const anim = setInterval(()=>{
+    progress += step;
+    if(progress>100) progress=100;
+    fill.style.width = progress + "%";
+    if(progress>=100){
+      clearInterval(anim);
+      setTimeout(()=>loader.classList.add("hide"), 200);
+    }
+  }, interval);
+});
+
+document.addEventListener("mousemove",e=>{
+  const r=card.getBoundingClientRect();
+  tx=(e.clientX-r.left-r.width/2)/20;
+  ty=-(e.clientY-r.top-r.height/2)/20;
+});
+
+function handleOrientation(e){
+  tx=e.gamma/4;
+  ty=-e.beta/4;
+}
+
+if (typeof DeviceOrientationEvent !== "undefined" &&
+    typeof DeviceOrientationEvent.requestPermission === "function"){
+  DeviceOrientationEvent.requestPermission().then(p=>{
+    if(p==="granted"){
+      window.addEventListener("deviceorientation",handleOrientation);
+    }
+  });
+}else{
+  window.addEventListener("deviceorientation",handleOrientation);
+}
+
+function animate(){
+  x+=(tx-x)*0.1;
+  y+=(ty-y)*0.1;
+  card.style.transform=`rotateX(${y}deg) rotateY(${x}deg)`;
+  requestAnimationFrame(animate);
+}
+animate();
+</script>
+
+</body>
+</html>
